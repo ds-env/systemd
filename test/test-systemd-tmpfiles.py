@@ -32,6 +32,9 @@ EXIT_TEST_SKIP = 77
 exe_with_args = sys.argv[1:]
 temp_dir = tempfile.TemporaryDirectory(prefix='test-systemd-tmpfiles.')
 
+# getfacl doesn't support -E and -c if this is set
+os.environ.pop('POSIXLY_CORRECT', None)
+
 # If /tmp isn't owned by either 'root' or the current user
 # systemd-tmpfiles will exit with "Detected unsafe path transition"
 # breaking this test

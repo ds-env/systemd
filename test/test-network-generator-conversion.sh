@@ -37,8 +37,8 @@ netmask_to_cidr() (
     # shellcheck disable=SC2086
     x="0$(printf "%o" ${netmask//./ })"
     while [[ "$x" -gt 0 ]]; do
-        ((bits += x % 2))
-        ((x >>= 1))
+        bits=$((bits + x % 2))
+        x=$((x >> 1))
     done
 
     echo "$bits"

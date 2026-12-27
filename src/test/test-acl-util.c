@@ -170,4 +170,10 @@ TEST_RET(acl_has_negative_permissions) {
         return 0;
 }
 
-DEFINE_TEST_MAIN(LOG_INFO);
+static int intro(void) {
+        /* getfacl doesn't support -p if this is set */
+        ASSERT_OK_ERRNO(unsetenv("POSIXLY_CORRECT"));
+        return EXIT_SUCCESS;
+}
+
+DEFINE_TEST_MAIN_WITH_INTRO(LOG_INFO, intro);

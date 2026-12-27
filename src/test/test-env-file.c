@@ -174,7 +174,7 @@ TEST(write_and_load_env_file) {
                 ASSERT_NOT_NULL(j = strjoin("TEST=", v));
                 ASSERT_OK(write_env_file(AT_FDCWD, p, STRV_MAKE("# header 1", "", "# header 2"), STRV_MAKE(j), /* flags= */ 0));
 
-                ASSERT_NOT_NULL(cmd = strjoin(". ", p, " && /bin/echo -n \"$TEST\""));
+                ASSERT_NOT_NULL(cmd = strjoin(". ", p, " && printf %s \"$TEST\""));
                 ASSERT_NOT_NULL(f = popen(cmd, "re"));
                 ASSERT_OK(read_full_stream(f, &from_shell, &sz));
                 ASSERT_EQ(sz, strlen(v));
